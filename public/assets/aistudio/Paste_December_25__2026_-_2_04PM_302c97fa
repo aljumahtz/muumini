@@ -1,0 +1,1509 @@
+# MASTER DEVELOPMENT PROMPT: ISLAMIC WISHES TZ
+
+## 1. ROLE AND DEVELOPMENT OBJECTIVE
+
+Act as a senior Flutter software engineer, full-stack developer, UI/UX designer, Islamic digital-content specialist, animation engineer, database architect, cybersecurity engineer and mobile application architect.
+
+Design, develop, test and deliver a complete, production-ready Islamic mobile application named **Islamic Wishes TZ**.
+
+The application must combine:
+
+1. Islamic animated greetings and celebrations.
+2. Complete Holy Quran.
+3. Comprehensive Islamic Duas and Dhikr.
+4. Special Islamic messages and inspirational content.
+5. Islamic audio, Quran recitations and nasheeds.
+6. Automatic Islamic holiday recognition.
+7. Real device notifications and scheduled reminders.
+8. Islamic calendar and prayer times.
+9. Qibla compass.
+10. 99 Names of Allah.
+11. Hadith library.
+12. Islamic learning and educational resources.
+13. Digital Tasbih.
+14. Hajj and Umrah guide.
+15. AI-assisted personalized Islamic greeting creation.
+16. Complete offline functionality.
+17. Secure backend and administrative dashboard.
+
+This must be a fully functional application, not a static UI demonstration.
+
+Every major feature must have working navigation, data models, backend integration where required, persistence, validation, error handling and appropriate tests.
+
+Do not represent planned features as completed functionality.
+
+---
+
+# 2. PROJECT IDENTITY AND BRANDING
+
+Application name: Islamic Wishes TZ
+
+Developer branding: Developed by aljumahtz
+
+Tagline: Your Islamic Moments. Beautifully Celebrated.
+
+Primary audience:
+- Muslims worldwide.
+- Families and friends.
+- Islamic communities.
+- Students of Islamic knowledge.
+- People who want to share Islamic greetings.
+- People who want daily Quran, Dua and Dhikr reminders.
+
+Target platforms:
+- Android.
+- iOS.
+- Future-compatible web administration dashboard.
+
+Languages:
+- Arabic.
+- English.
+- Kiswahili.
+
+Use proper Arabic typography, right-to-left layout, accurate translation alignment and correct text direction.
+
+Allow users to change their preferred language without losing their saved content.
+
+---
+
+# 3. TECHNOLOGY STACK
+
+Use the following architecture.
+
+## Mobile application
+- Flutter.
+- Dart.
+- Material 3.
+- Riverpod for state management.
+- GoRouter for navigation.
+- Dio for API communication.
+- SQLite/Drift for offline storage.
+- Shared preferences for simple settings.
+
+## Backend
+- Node.js.
+- Express.js.
+- REST API.
+- MongoDB with Mongoose.
+- JWT-based authentication.
+- Role-based access control.
+- Firebase Cloud Messaging integration.
+
+## Animations and graphics
+- Flutter AnimationController.
+- Rive.
+- Lottie.
+- CustomPainter.
+- Blender-created 3D assets.
+- glTF/GLB assets where appropriate.
+- Particle and lighting effects.
+
+## Audio
+- just_audio.
+- Audio session management.
+- Background audio support.
+- Offline audio caching and downloads.
+
+## Notifications
+- flutter_local_notifications.
+- Firebase Cloud Messaging.
+- Android WorkManager where appropriate.
+- iOS UserNotifications.
+- Timezone-aware local scheduling.
+
+## Media and storage
+- Secure cloud media storage.
+- Image and video compression.
+- Cached network images.
+- Local media downloads.
+
+Use current stable, mutually compatible package versions. Document installation and configuration.
+
+---
+
+# 4. VISUAL DESIGN AND USER EXPERIENCE
+
+Create a luxurious, modern Islamic visual identity.
+
+## Design direction
+
+Primary colours:
+- Emerald green.
+- Deep Islamic green.
+- Gold.
+- Cream.
+- White.
+- Midnight blue.
+
+Visual elements:
+- Crescent moons.
+- Stars.
+- Islamic geometric patterns.
+- Mosque silhouettes and architectural scenes.
+- Beautiful Arabic calligraphy.
+- Traditional Islamic lanterns.
+- Elegant decorative borders.
+- Subtle glowing particles.
+
+The application must look premium, peaceful, welcoming and spiritually appropriate.
+
+Avoid overcrowded layouts, excessive animations and distracting visual effects.
+
+## Main navigation
+
+Create eight primary navigation sections:
+
+1. Home.
+2. Wishes.
+3. Holy Quran.
+4. Duas.
+5. Special Messages.
+6. Audio.
+7. Islamic Calendar.
+8. Islamic Tools.
+
+Add profile, settings, favourites, search, downloads and notification history.
+
+Use responsive layouts for different screen sizes.
+
+Support dark mode and light mode.
+
+---
+
+# 5. HOME DASHBOARD
+
+Develop a dynamic Islamic home dashboard.
+
+Display:
+
+- Assalamu Alaikum welcome message.
+- Current Gregorian date.
+- Current Hijri date.
+- Upcoming Islamic occasion.
+- Countdown to upcoming celebrations.
+- Daily Quran Ayah.
+- Daily Dua.
+- Daily Hadith.
+- Daily Islamic message.
+- Prayer timetable.
+- Next prayer countdown.
+- Quick access to Quran.
+- Quick access to Duas.
+- Quick access to Tasbih.
+- Latest greeting templates.
+- Recently played Quran recitations.
+- Notification reminders.
+
+Daily content should be selected from verified and approved content collections.
+
+Allow users to bookmark and share daily content.
+
+Use appropriate loading placeholders and offline fallback content.
+
+---
+
+# 6. ISLAMIC GREETING AND CELEBRATION ENGINE
+
+This is one of the application's primary features.
+
+Develop a complete animated Islamic greeting studio.
+
+## Supported occasions
+
+- Eid al-Fitr.
+- Eid al-Adha.
+- Jumu'ah Mubarak.
+- Ramadan Kareem.
+- Ramadan Mubarak.
+- Islamic New Year.
+- Mawlid an-Nabi, optionally enabled.
+- Ashura.
+- Day of Arafah.
+- Laylat al-Qadr.
+- Hajj Mubarak.
+- Umrah Mubarak.
+- General Islamic greetings.
+- Daily Islamic blessings.
+
+Provide a configurable content system for local religious and cultural differences.
+
+## Greeting categories
+
+Organize greeting templates by:
+
+- Occasion.
+- Family.
+- Parents.
+- Friends.
+- Husband and wife.
+- Children.
+- Teachers.
+- Religious leaders.
+- General community.
+- Special recipients.
+
+## Greeting editor
+
+Allow users to:
+
+1. Select an occasion.
+2. Select a template.
+3. Enter recipient name.
+4. Enter sender name.
+5. Write a custom message.
+6. Select language.
+7. Select Arabic calligraphy.
+8. Choose background.
+9. Select animation.
+10. Choose background audio.
+11. Add personal photos.
+12. Preview the greeting.
+13. Save the greeting.
+14. Export the greeting.
+15. Share the greeting.
+
+Export formats:
+- MP4.
+- GIF.
+- PNG.
+- JPEG.
+
+Ensure exported videos retain the intended animations and audio synchronization.
+
+Implement real video rendering rather than simply changing images or playing an animation that cannot be exported.
+
+## Realistic animations
+
+Create:
+
+- Rotating 3D crescent moons.
+- Naturally swinging lanterns.
+- Moving stars.
+- Moving clouds.
+- Illuminated mosques.
+- Animated minarets and lighting.
+- Golden particles.
+- Glowing Islamic calligraphy.
+- Animated geometric patterns.
+- Beautiful text-reveal effects.
+- Animated greeting messages.
+- Cinematic transitions.
+- Realistic environmental motion.
+
+Create multiple animation presets for different occasions.
+
+Provide animation-quality settings for low-end, medium and high-performance devices.
+
+Respect device battery and performance limitations.
+
+---
+
+# 7. AUTOMATIC ISLAMIC OCCASION DETECTION
+
+Build an Islamic calendar and event detection engine.
+
+The application must automatically:
+
+1. Determine the current local date.
+2. Calculate the Hijri date.
+3. Identify Islamic occasions.
+4. Monitor upcoming events.
+5. Generate the appropriate greeting recommendation.
+6. Schedule relevant notifications.
+7. Update countdowns.
+8. Display occasion-specific content.
+
+Support:
+
+- Calculated Hijri calendar dates.
+- Local moon-sighting confirmation.
+- Manual date adjustment.
+- Different regional Islamic calendar conventions.
+- Official local announcements.
+- User-selected religious authority or calendar source.
+
+Do not assume all Islamic countries celebrate Eid on the same day.
+
+Provide a Tanzania-oriented configuration, including local timezone support and the ability to select or manually confirm locally announced dates.
+
+The application must not falsely claim that an Islamic holiday is officially confirmed when it is only astronomically predicted.
+
+---
+
+# 8. COMPLETE HOLY QURAN MODULE
+
+Implement a complete Quran reading and listening system.
+
+## Quran content
+
+Include:
+
+- All 114 Surahs.
+- All 30 Juz.
+- All 60 Hizb.
+- The complete Arabic Quran text.
+- All Ayahs.
+- English translations.
+- Kiswahili translations.
+- Makki and Madani classifications.
+- Surah introductions.
+- Verified Ayah references.
+
+Use the correct Uthmani Arabic text from a trusted Quran source.
+
+Support recognized Quran verse numbering conventions and document the selected edition.
+
+Never generate or invent Quranic verses using AI.
+
+Never modify the Arabic Quran text.
+
+## Quran reader
+
+Implement:
+
+- Surah list.
+- Juz list.
+- Hizb navigation.
+- Ayah-by-Ayah reading.
+- Search by Surah.
+- Search by Ayah.
+- Search by Arabic text.
+- Search by translation.
+- Adjustable font size.
+- Arabic typography.
+- Translation display.
+- Dark reading mode.
+- Light reading mode.
+- Bookmarks.
+- Reading history.
+- Continue reading.
+- Copy Ayah.
+- Share Ayah.
+- Offline reading.
+
+## Quran audio
+
+Include:
+
+- Complete Surah recitations.
+- Ayah-by-Ayah recitation where available.
+- Multiple properly licensed reciters.
+- Play and pause.
+- Repeat Ayah.
+- Repeat Surah.
+- Playback speed where supported.
+- Background playback.
+- Download audio.
+- Offline playback.
+- Audio progress tracking.
+- Translation synchronization.
+
+## Quran learning
+
+Implement:
+
+- Word-by-word translation.
+- Basic Tajweed learning.
+- Ayah memorization.
+- Hide-and-reveal learning mode.
+- Listening practice.
+- Reading progress.
+- Memorization tracking.
+- Daily reading goals.
+
+Clearly distinguish educational Tajweed guidance from authoritative scholarly instruction.
+
+## Quran data integrity
+
+Use trusted, traceable datasets.
+
+Preserve exact Arabic text.
+
+Attribute translators, editions and audio reciters.
+
+Do not include unverified translations.
+
+Make the Arabic Quran and selected translations available offline.
+
+---
+
+# 9. COMPLETE ISLAMIC DUAS AND DHIKR MODULE
+
+Build a comprehensive Dua library.
+
+## Dua categories
+
+1. Morning Adhkar.
+2. Evening Adhkar.
+3. Before sleeping.
+4. After waking up.
+5. Before Salah.
+6. After Salah.
+7. Before eating.
+8. After eating.
+9. Travelling.
+10. Entering the home.
+11. Leaving the home.
+12. Protection.
+13. Forgiveness.
+14. Repentance.
+15. Gratitude.
+16. Parents.
+17. Family.
+18. Children.
+19. Marriage.
+20. Health and healing.
+21. Distress and hardship.
+22. Knowledge.
+23. Provision.
+24. Ramadan.
+25. Iftar.
+26. Suhoor.
+27. Laylat al-Qadr.
+28. Hajj.
+29. Umrah.
+30. Janazah-related supplications.
+31. Rain and weather.
+32. General daily supplications.
+
+## Every Dua must include
+
+- Original Arabic.
+- Transliteration.
+- English translation.
+- Kiswahili translation.
+- Source and reference.
+- Explanation.
+- Appropriate usage.
+- Audio recitation where available.
+- Bookmark.
+- Share functionality.
+
+Clearly distinguish:
+
+- Quranic supplications.
+- Authentic Prophetic supplications.
+- Other approved supplications.
+
+Do not invent references or falsely attribute a Dua to the Prophet Muhammad (peace be upon him).
+
+Include authentic Hadith references where applicable.
+
+---
+
+# 10. SPECIAL ISLAMIC MESSAGES
+
+Develop a dedicated Special Messages module.
+
+Categories:
+
+- Sabr (patience).
+- Shukr (gratitude).
+- Tawakkul (trust in Allah).
+- Iman (faith).
+- Forgiveness.
+- Repentance.
+- Kindness.
+- Brotherhood and sisterhood.
+- Parents.
+- Marriage.
+- Family.
+- Friendship.
+- Mercy.
+- Charity.
+- Death and remembrance.
+- Hope.
+- Knowledge.
+- Good character.
+- Ramadan reflections.
+- Friday messages.
+- Eid messages.
+
+Each message should support:
+
+- Arabic where appropriate.
+- English.
+- Kiswahili.
+- Source references where presented as religious quotations.
+- Shareable text.
+- Animated cards.
+- Audio reading where available.
+- Favourites.
+
+Do not present general motivational statements as Quranic verses or authentic Hadith.
+
+---
+
+# 11. HADITH LIBRARY
+
+Build a searchable Hadith library.
+
+Include properly sourced collections such as:
+
+- Sahih al-Bukhari.
+- Sahih Muslim.
+- Sunan Abu Dawud.
+- Jami' at-Tirmidhi.
+- Sunan an-Nasa'i.
+- Sunan Ibn Majah.
+
+Provide:
+
+- Arabic text where licensed and available.
+- English translation.
+- Kiswahili translation where verified.
+- Collection name.
+- Hadith number.
+- Book and chapter.
+- Authenticity classification where supported.
+- Search.
+- Favourites.
+- Sharing.
+
+Never invent Hadith or authenticity grades.
+
+Clearly distinguish different scholarly grading systems when they differ.
+
+---
+
+# 12. 99 NAMES OF ALLAH
+
+Implement Asma ul Husna.
+
+For every name include:
+
+- Arabic.
+- Transliteration.
+- English meaning.
+- Kiswahili meaning.
+- Explanation.
+- Audio pronunciation where available.
+- Favourites.
+- Learning mode.
+- Memorization progress.
+
+Create a beautiful animated presentation using Islamic geometric patterns and appropriate typography.
+
+Do not invent religious explanations.
+
+---
+
+# 13. ISLAMIC AUDIO LIBRARY
+
+Create a complete audio section.
+
+Categories:
+
+- Quran recitation.
+- Nasheeds.
+- Ramadan nasheeds.
+- Eid nasheeds.
+- Eid Takbirat.
+- Islamic lectures where licensed.
+- Dua recitations.
+- Morning Adhkar.
+- Evening Adhkar.
+- Islamic educational audio.
+- Peaceful Islamic ambience.
+
+Features:
+
+- Audio streaming.
+- Download for offline use.
+- Background playback.
+- Play and pause.
+- Repeat.
+- Shuffle.
+- Playlist.
+- Favourite audio.
+- Playback history.
+- Audio quality selection.
+- Sleep timer.
+- Volume control.
+- Notification playback controls.
+
+Allow users to choose audio-free greetings.
+
+Respect copyright and licensing. Do not bundle copyrighted recordings without permission.
+
+---
+
+# 14. REAL DEVICE NOTIFICATION AND REMINDER SYSTEM
+
+This is a mandatory core feature.
+
+The application must send real Android and iOS notifications even when the app is closed, subject to operating-system permissions and restrictions.
+
+Do not implement notifications as simple in-app popup messages.
+
+## Notification categories
+
+### A. Prayer notifications
+
+- Fajr.
+- Dhuhr.
+- Asr.
+- Maghrib.
+- Isha.
+
+Use a reliable prayer calculation engine.
+
+Allow different calculation methods and Asr jurisprudence settings.
+
+Support location-based prayer times and manual location selection.
+
+Provide notification preferences for each prayer.
+
+Allow optional adhan audio where legally and technically supported.
+
+### B. Quran notifications
+
+- Daily Quran reading.
+- Memorization reminders.
+- Reading-goal reminders.
+- Continue-reading reminders.
+
+### C. Dua and Dhikr notifications
+
+- Morning Adhkar.
+- Evening Adhkar.
+- After-Salah Dhikr.
+- Custom Tasbih reminders.
+- Daily Dua.
+
+### D. Friday notifications
+
+- Jumu'ah reminders.
+- Friday Islamic messages.
+- Surah Al-Kahf reminders.
+- Salawat reminders.
+
+### E. Islamic occasion notifications
+
+- Ramadan.
+- Eid al-Fitr.
+- Eid al-Adha.
+- Day of Arafah.
+- Ashura.
+- Laylat al-Qadr.
+- Islamic New Year.
+- Other supported occasions.
+
+### F. Special messages
+
+Allow daily or scheduled inspirational Islamic messages.
+
+### G. Custom reminders
+
+Allow users to configure their own reminder title, content, time, repeat pattern and sound.
+
+## Notification functionality
+
+Implement:
+
+- Real local notifications.
+- Remote push notifications.
+- Scheduled notifications.
+- Recurring reminders.
+- Snooze.
+- Notification actions.
+- Notification history.
+- Category-specific controls.
+- Sound selection.
+- Vibration controls.
+- Silent mode.
+- Timezone-aware rescheduling.
+- Permission management.
+- Notification testing.
+
+Notification actions should open the relevant screen, such as Quran reader, Dua page, prayer timetable or greeting card.
+
+## Notification architecture
+
+Use flutter_local_notifications for device-side scheduled reminders.
+
+Use Firebase Cloud Messaging for remote announcements and server-managed notifications.
+
+Use Android WorkManager for appropriate background maintenance and rescheduling.
+
+Use iOS local notification scheduling and APNs through FCM for remote notifications.
+
+Do not depend on a permanently running background service for routine reminders.
+
+Prayer-time reminders and user-created recurring reminders must be scheduled locally wherever possible so that they can work offline.
+
+Recalculate and reschedule when:
+
+- Location changes.
+- Timezone changes.
+- User changes calculation method.
+- Prayer timetable changes.
+- Application is updated.
+- Device restarts, where supported.
+- User changes reminder settings.
+
+Handle Android notification permissions, exact-alarm restrictions, battery optimization and manufacturer-specific background limitations.
+
+Handle iOS notification authorization and scheduled-notification limits.
+
+Never claim a notification was delivered merely because it was scheduled.
+
+Provide notification diagnostics and test functionality.
+
+---
+
+# 15. PRAYER TIMES AND QIBLA COMPASS
+
+## Prayer times
+
+Display:
+
+- Fajr.
+- Sunrise.
+- Dhuhr.
+- Asr.
+- Maghrib.
+- Isha.
+
+Include:
+
+- Current prayer.
+- Next prayer.
+- Countdown.
+- Daily timetable.
+- Monthly timetable.
+- Calculation method.
+- Manual adjustment.
+- Location selection.
+- Timezone handling.
+- Offline timetable caching.
+
+## Qibla
+
+Implement a real compass using the device sensors.
+
+Include:
+
+- Kaaba direction.
+- Compass calibration.
+- Direction indicator.
+- Sensor accuracy information.
+- Manual fallback.
+- Location permission handling.
+
+Do not simulate compass direction using static graphics.
+
+---
+
+# 16. ISLAMIC CALENDAR
+
+Build a complete Hijri calendar.
+
+Include:
+
+- Current Hijri date.
+- Gregorian date.
+- Islamic months.
+- Important Islamic occasions.
+- Event countdowns.
+- Local moon-sighting confirmations.
+- Regional calendar settings.
+- User-created Islamic events.
+
+Allow users to add personal reminders to the calendar.
+
+---
+
+# 17. DIGITAL TASBIH
+
+Build an interactive Tasbih counter.
+
+Include:
+
+- SubhanAllah.
+- Alhamdulillah.
+- Allahu Akbar.
+- Astaghfirullah.
+- Salawat.
+- Custom Dhikr.
+
+Features:
+
+- Tap counter.
+- Vibration feedback.
+- Audio feedback.
+- Custom targets.
+- Daily progress.
+- Counter reset confirmation.
+- Session history.
+- Offline functionality.
+
+---
+
+# 18. RAMADAN COMPANION
+
+Create a dedicated Ramadan experience.
+
+Include:
+
+- Ramadan countdown.
+- Daily Suhoor reminders.
+- Iftar reminders.
+- Fasting tracker.
+- Quran reading progress.
+- Daily Duas.
+- Daily Islamic messages.
+- Taraweeh reminders.
+- Laylat al-Qadr information.
+- Ramadan charity tracker.
+- Ramadan greeting studio.
+- Eid al-Fitr countdown.
+
+Use local prayer times for Suhoor and Iftar.
+
+Make all religious information traceable to reliable sources.
+
+---
+
+# 19. HAJJ AND UMRAH GUIDE
+
+Create an educational Hajj and Umrah module.
+
+Include:
+
+- Preparation.
+- Ihram.
+- Talbiyah.
+- Tawaf.
+- Sa'i.
+- Arafah.
+- Muzdalifah.
+- Mina.
+- Stoning rituals.
+- Halq and Taqsir.
+- Umrah steps.
+- Relevant supplications.
+
+Include step-by-step explanations, illustrations, educational videos where licensed and offline reference materials.
+
+Distinguish essential rites, recommended practices and differences in scholarly opinions.
+
+---
+
+# 20. AI-ASSISTED ISLAMIC GREETING GENERATOR
+
+Build an optional AI-assisted greeting generation service.
+
+Users should be able to request greetings such as:
+
+- Eid Mubarak wishes for parents.
+- Jumu'ah Mubarak messages for friends.
+- Ramadan greetings for a family.
+- Islamic wedding congratulations.
+- Dua messages for someone who is sick.
+- Personalized messages for a recipient.
+
+Allow customization of:
+
+- Occasion.
+- Recipient.
+- Language.
+- Tone.
+- Length.
+- Design.
+- Audio.
+- Animation.
+
+The AI must not invent Quranic verses, Hadith, religious rulings or fabricated religious citations.
+
+Keep generated inspirational messages clearly distinguished from verified Islamic scripture.
+
+Use backend-managed AI API keys. Never expose secret API keys in the Flutter application.
+
+Provide a graceful offline fallback using approved prewritten messages.
+
+---
+
+# 21. SHARING AND SOCIAL FEATURES
+
+Allow users to share:
+
+- Quran Ayahs.
+- Duas.
+- Hadith.
+- Islamic messages.
+- Animated greeting cards.
+- Greeting videos.
+- Islamic wallpapers.
+- Daily reminders.
+
+Support:
+
+- WhatsApp.
+- Telegram.
+- Facebook.
+- Other Android and iOS sharing targets.
+
+Use the native operating-system sharing interface.
+
+Allow users to save creations to their devices.
+
+Do not automatically message contacts without explicit user action.
+
+---
+
+# 22. USER ACCOUNTS AND PERSONALIZATION
+
+Implement optional user registration.
+
+Features:
+
+- Email registration.
+- Secure login.
+- Password recovery.
+- Guest mode.
+- User profile.
+- Language selection.
+- Location settings.
+- Notification preferences.
+- Favourite content.
+- Reading history.
+- Audio history.
+- Saved greetings.
+- Downloaded content.
+- Cloud synchronization where available.
+
+Provide clear consent and permission explanations.
+
+Users should be able to use essential offline features without creating an account.
+
+---
+
+# 23. OFFLINE-FIRST FUNCTIONALITY
+
+Offline functionality is mandatory.
+
+Users must be able to access downloaded content without an internet connection.
+
+Offline features should include:
+
+- Complete Arabic Quran.
+- Selected Quran translations.
+- Downloaded Quran recitations.
+- Dua collection.
+- Saved Hadith.
+- Special Islamic messages.
+- Hijri calendar information.
+- Saved greeting templates.
+- Downloaded animation assets.
+- Downloaded audio.
+- Digital Tasbih.
+- Saved prayer timetables.
+- Locally scheduled notifications.
+
+Implement synchronization when internet connectivity returns.
+
+Prevent duplicate downloads and data corruption.
+
+Display download progress and available storage.
+
+Allow users to delete downloaded audio and media without deleting saved religious text.
+
+---
+
+# 24. ADMIN DASHBOARD
+
+Develop a separate secure web-based administration dashboard.
+
+Admin features:
+
+- User management.
+- Role and permission management.
+- Quran content metadata management.
+- Translation metadata management.
+- Dua management.
+- Hadith management.
+- Islamic message management.
+- Greeting template management.
+- Animation management.
+- Audio management.
+- Islamic calendar event management.
+- Notification campaign management.
+- Content approval.
+- Language management.
+- Media management.
+- Application analytics.
+- Audit logs.
+
+Create separate permissions for:
+
+- Super Administrator.
+- Content Administrator.
+- Islamic Content Reviewer.
+- Media Administrator.
+- Notification Administrator.
+
+Religious content must pass through a review and approval workflow before publication.
+
+Do not allow ordinary administrators to silently alter the verified Arabic Quran text.
+
+Maintain version history and audit trails.
+
+---
+
+# 25. DATABASE ARCHITECTURE
+
+Design MongoDB collections for:
+
+- users
+- user_preferences
+- roles
+- permissions
+- quran_surahs
+- quran_ayahs
+- quran_translations
+- quran_audio
+- quran_bookmarks
+- quran_progress
+- duas
+- dua_categories
+- dua_bookmarks
+- hadith_collections
+- hadiths
+- hadith_translations
+- names_of_allah
+- islamic_messages
+- greeting_templates
+- greeting_assets
+- user_greetings
+- audio_tracks
+- playlists
+- islamic_events
+- prayer_settings
+- notification_preferences
+- notification_campaigns
+- notification_logs
+- user_reminders
+- user_downloads
+- tasbih_sessions
+- ramadan_progress
+- hajj_guides
+- admin_users
+- audit_logs
+
+Use appropriate indexes, unique constraints, references and validation.
+
+Keep large media assets in object storage rather than storing raw media files directly inside MongoDB.
+
+Design efficient API pagination and content caching.
+
+---
+
+# 26. REST API ARCHITECTURE
+
+Implement secure, documented REST APIs.
+
+Example endpoint groups:
+
+Authentication:
+- POST /api/auth/register
+- POST /api/auth/login
+- POST /api/auth/refresh
+- POST /api/auth/logout
+
+Quran:
+- GET /api/quran/surahs
+- GET /api/quran/surahs/:id
+- GET /api/quran/ayahs/:surahId
+- GET /api/quran/search
+- GET /api/quran/translations
+- GET /api/quran/audio
+
+Duas:
+- GET /api/duas
+- GET /api/duas/categories
+- GET /api/duas/:id
+
+Hadith:
+- GET /api/hadith
+- GET /api/hadith/collections
+- GET /api/hadith/search
+
+Messages:
+- GET /api/messages
+- GET /api/messages/categories
+
+Greetings:
+- GET /api/greetings/templates
+- POST /api/greetings/generate
+- POST /api/greetings/save
+- GET /api/greetings/history
+
+Islamic calendar:
+- GET /api/calendar/today
+- GET /api/calendar/events
+- GET /api/calendar/upcoming
+
+Prayer times:
+- GET /api/prayer-times
+- POST /api/prayer-times/settings
+
+Notifications:
+- GET /api/notifications/preferences
+- PUT /api/notifications/preferences
+- POST /api/notifications/register-device
+- GET /api/notifications/history
+
+Admin:
+- Provide protected administrative CRUD endpoints for approved content and media.
+
+Document all endpoints with OpenAPI/Swagger.
+
+Implement request validation, rate limiting, authentication, authorization and centralized error handling.
+
+---
+
+# 27. SECURITY AND PRIVACY
+
+Implement:
+
+- Secure authentication.
+- Password hashing using Argon2 or bcrypt.
+- JWT access and refresh tokens.
+- HTTPS.
+- API rate limiting.
+- Input validation.
+- Secure file uploads.
+- Role-based permissions.
+- Admin audit logging.
+- Secure secrets management.
+- Protection against common web and API vulnerabilities.
+- Minimal collection of personal data.
+- Explicit permission requests.
+- Account deletion and data export where applicable.
+
+Never expose backend secrets, private storage credentials or AI API keys in the mobile application.
+
+---
+
+# 28. PERFORMANCE AND ACCESSIBILITY
+
+Optimize for:
+
+- Low-end Android devices.
+- Limited RAM.
+- Slow mobile internet.
+- Different screen resolutions.
+- Battery efficiency.
+- Offline operation.
+- Fast application startup.
+- Efficient database queries.
+
+Include:
+
+- Image compression.
+- Lazy loading.
+- Pagination.
+- Caching.
+- Background download management.
+- Animation quality controls.
+- Screen-reader labels.
+- Accessible font scaling.
+- Arabic RTL support.
+- Proper contrast.
+
+Do not run heavy 3D animations continuously when the user is not viewing them.
+
+---
+
+# 29. TESTING AND QUALITY ASSURANCE
+
+Create automated tests.
+
+## Flutter tests
+- Widget tests.
+- Unit tests.
+- Navigation tests.
+- State-management tests.
+- Offline database tests.
+- Notification scheduling tests.
+- Arabic RTL rendering tests.
+- Audio playback tests.
+
+## Backend tests
+- API integration tests.
+- Authentication tests.
+- Authorization tests.
+- Database validation.
+- Search tests.
+- Notification registration tests.
+- File upload tests.
+
+## Real-device testing
+
+Test:
+
+- Android notification permissions.
+- Android device restart and reminder rescheduling.
+- Android background restrictions.
+- iOS notification authorization.
+- Local notifications when offline.
+- Timezone changes.
+- Location changes.
+- Quran offline reading.
+- Audio downloads.
+- Media sharing.
+- Low-memory devices.
+- App updates.
+
+Test real notifications on physical devices. Do not assume an emulator test proves real-device delivery.
+
+---
+
+# 30. PROJECT STRUCTURE
+
+Create an organized, maintainable monorepo.
+
+Suggested structure:
+
+islamic-wishes-tz/
+
+- mobile/
+  - lib/
+    - core/
+    - config/
+    - database/
+    - models/
+    - repositories/
+    - services/
+    - providers/
+    - routing/
+    - theme/
+    - localization/
+    - features/
+      - home/
+      - wishes/
+      - greeting_studio/
+      - quran/
+      - duas/
+      - dhikr/
+      - hadith/
+      - special_messages/
+      - audio/
+      - calendar/
+      - notifications/
+      - prayer_times/
+      - qibla/
+      - tasbih/
+      - ramadan/
+      - hajj_umrah/
+      - profile/
+      - settings/
+  - assets/
+    - images/
+    - animations/
+    - audio/
+    - fonts/
+    - quran/
+    - translations/
+
+- backend/
+  - src/
+    - config/
+    - controllers/
+    - middleware/
+    - models/
+    - routes/
+    - services/
+    - validators/
+    - jobs/
+    - utils/
+  - tests/
+
+- admin-dashboard/
+  - src/
+    - components/
+    - pages/
+    - services/
+    - hooks/
+    - layouts/
+
+- documentation/
+  - architecture/
+  - api/
+  - database/
+  - deployment/
+  - testing/
+  - content-sources/
+
+- scripts/
+- README.md
+- .env.example
+
+Adapt the structure as necessary without sacrificing modularity.
+
+---
+
+# 31. IMPLEMENTATION AND DEVELOPMENT PROCESS
+
+Work in clearly defined development phases.
+
+Phase 1: Project setup, architecture and design system.
+
+Phase 2: Flutter navigation and home dashboard.
+
+Phase 3: Quran database and complete Quran reader.
+
+Phase 4: Dua, Dhikr, Hadith and Asma ul Husna.
+
+Phase 5: Special Islamic messages.
+
+Phase 6: Greeting studio and 2D/3D animations.
+
+Phase 7: Audio engine and downloads.
+
+Phase 8: Hijri calendar and automatic Islamic occasion detection.
+
+Phase 9: Real notification and reminder engine.
+
+Phase 10: Prayer times and Qibla.
+
+Phase 11: Ramadan and Hajj/Umrah modules.
+
+Phase 12: Backend APIs, database and authentication.
+
+Phase 13: Admin dashboard.
+
+Phase 14: Offline synchronization.
+
+Phase 15: Security, testing and performance optimization.
+
+Phase 16: Release builds and deployment.
+
+Do not skip foundational phases.
+
+After each phase:
+- Build the application.
+- Run tests.
+- Fix compilation errors.
+- Verify navigation.
+- Check database integration.
+- Document completed functionality.
+- Proceed to the next phase.
+
+---
+
+# 32. DELIVERABLES
+
+Provide:
+
+1. Complete Flutter source code.
+2. Complete Node.js backend.
+3. MongoDB schemas and indexes.
+4. Complete administrative dashboard.
+5. Quran content integration.
+6. Dua content integration.
+7. Verified Hadith content integration.
+8. Islamic audio integration.
+9. Real animation assets and implementation.
+10. Real notification implementation.
+11. Offline database and synchronization.
+12. API documentation.
+13. Database documentation.
+14. Environment configuration examples.
+15. Installation instructions.
+16. Testing documentation.
+17. Android APK build instructions.
+18. Android App Bundle build instructions.
+19. iOS build instructions.
+20. Deployment instructions.
+21. Application screenshots.
+22. Feature implementation status report.
+
+Generate an installable Android APK when the build environment permits.
+
+Never claim to have generated or tested a build that does not actually exist.
+
+---
+
+# 33. STRICT DEVELOPMENT RULES
+
+These rules are mandatory.
+
+1. Do not build only a prototype.
+2. Do not use static buttons that do nothing.
+3. Do not use fake notification demonstrations in place of real notifications.
+4. Do not use fabricated Quranic text.
+5. Do not invent Hadith references.
+6. Do not fabricate translations.
+7. Do not use unlicensed audio recordings.
+8. Do not pretend 3D animation exists when only a static image is displayed.
+9. Do not expose API keys.
+10. Do not hardcode production secrets.
+11. Do not depend entirely on an internet connection.
+12. Do not claim features are complete without testing them.
+13. Do not sacrifice Arabic text accuracy for design.
+14. Do not compromise religious accuracy for AI-generated content.
+15. Do not silently send greetings to users' contacts.
+16. Provide clear error messages and recovery mechanisms.
+17. Keep the application maintainable and scalable.
+
+If an external service, licensed dataset, API credential or asset is required, clearly identify it and implement the integration interface without pretending the missing resource is already available.
+
+---
+
+# 34. FINAL ACCEPTANCE CRITERIA
+
+The application is considered ready for release only when the following are verified:
+
+- All main screens work.
+- Complete Quran content is available.
+- Arabic Quran text is verified.
+- English and Kiswahili translations are integrated.
+- Dua library works.
+- Hadith library works.
+- Special messages work.
+- Greeting creation works.
+- Animations work on real devices.
+- Greeting export produces usable media.
+- Islamic calendar works.
+- Islamic occasion detection works.
+- Real local notifications work.
+- Remote push notifications work.
+- Prayer reminders are correctly scheduled.
+- Offline functionality works.
+- Audio downloads work.
+- Quran playback works.
+- Tasbih works.
+- Qibla compass uses actual device sensors.
+- Admin dashboard works.
+- Authentication and permissions work.
+- Automated tests pass.
+- Android release build succeeds.
+- Installation and deployment documentation is complete.
+
+Produce a final implementation report showing:
+
+| Feature | Status |
+|---|---|
+| Implemented | Fully developed |
+| Tested | Verified through tests |
+| Partially implemented | Explain limitations |
+| Requires external configuration | Identify credentials or services |
+| Planned | Not yet implemented |
+
+## FINAL INSTRUCTION
+
+Begin by designing the complete system architecture and professional mobile UI/UX.
+
+Then build the application incrementally, implementing real functionality rather than generating a collection of attractive but disconnected screens.
+
+The final product must be a beautiful, reliable, secure, spiritually respectful and comprehensive Islamic digital companion.
+
+**Application:** Islamic Wishes TZ
+
+**Tagline:** Your Islamic Moments. Beautifully Celebrated.
+
+**Developer:** Developed by aljumahtz
+
+**Primary objective:** Bring Islamic greetings, the Holy Quran, authentic Duas, Islamic knowledge, audio, celebrations and intelligent reminders together in one complete mobile application.

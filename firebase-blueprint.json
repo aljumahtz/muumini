@@ -1,0 +1,224 @@
+{
+  "entities": {
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Authorized Muumini administrator record granting access to Admin Panel and revenue/activity management.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID of the administrator" },
+        "email": { "type": "string", "description": "Verified email address of the administrator" },
+        "grantedBy": { "type": "string", "description": "UID of the admin who granted this role" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Signed-in Muumini user profile with real GPS or chosen city location, supporter tier, and status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "User Google account email" },
+        "photoUrl": { "type": "string", "description": "Optional Google profile photo URL" },
+        "locationId": { "type": "string", "description": "City or GPS location identifier" },
+        "locationName": { "type": "string", "description": "Human-readable city/ward name (e.g., Kahama (Shinyanga))" },
+        "country": { "type": "string", "description": "Country name (e.g., Tanzania)" },
+        "latitude": { "type": "number", "description": "Real latitude coordinate (-90 to 90)" },
+        "longitude": { "type": "number", "description": "Real longitude coordinate (-180 to 180)" },
+        "locationSource": {
+          "type": "string",
+          "enum": ["GPS", "CITY_PRESET", "ONLINE_SEARCH"],
+          "description": "Origin of the user's current location"
+        },
+        "gpsVerified": { "type": "boolean", "description": "Whether the current coordinates came directly from device GPS" },
+        "accountStatus": {
+          "type": "string",
+          "enum": ["active", "suspended"],
+          "description": "Admin-managed account status"
+        },
+        "supporterTier": {
+          "type": "string",
+          "enum": ["free", "plus"],
+          "description": "Monetization tier controlled by verified payments or admin"
+        },
+        "languageCode": { "type": "string", "description": "Selected app language code (sw, en, ar)" },
+        "appVersion": { "type": "string", "description": "Installed Muumini version string" },
+        "lastActivityTitle": { "type": "string", "description": "Latest user activity headline" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "locationId",
+        "locationName",
+        "country",
+        "latitude",
+        "longitude",
+        "locationSource",
+        "gpsVerified",
+        "accountStatus",
+        "supporterTier",
+        "languageCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserActivity": {
+      "title": "UserActivity",
+      "description": "Real user activity logged in Muumini for cloud sync and Admin Panel oversight.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Author Firebase Auth UID" },
+        "userName": { "type": "string", "description": "Author display name" },
+        "userEmail": { "type": "string", "description": "Optional author email" },
+        "activityType": {
+          "type": "string",
+          "enum": [
+            "PRAYER_TIME",
+            "QURAN_READ",
+            "QURAN_TEACHER",
+            "PRAYER_GUIDE",
+            "TASBIH",
+            "GREETING_CARD",
+            "ADHAN_ALERT",
+            "LOCATION_UPDATE",
+            "SUPPORT_MONETIZATION",
+            "GENERAL"
+          ]
+        },
+        "title": { "type": "string", "description": "Activity summary title" },
+        "details": { "type": "string", "description": "Activity details or context" },
+        "locationName": { "type": "string", "description": "User location when activity occurred" },
+        "latitude": { "type": "number", "description": "Latitude at time of activity" },
+        "longitude": { "type": "number", "description": "Longitude at time of activity" },
+        "status": { "type": "string", "enum": ["logged", "reviewed", "flagged"] },
+        "adminNote": { "type": "string", "description": "Optional moderation note set by admin" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "userName",
+        "activityType",
+        "title",
+        "details",
+        "locationName",
+        "latitude",
+        "longitude",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonetizationPayment": {
+      "title": "MonetizationPayment",
+      "description": "User-submitted Muumini Plus upgrade, Sadaqah, or halal sponsorship payment confirmation for admin verification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Payer Firebase Auth UID" },
+        "userName": { "type": "string", "description": "Payer display name" },
+        "userEmail": { "type": "string", "description": "Payer email" },
+        "planType": {
+          "type": "string",
+          "enum": ["PLUS_MONTHLY", "PLUS_YEARLY", "SADAQAH_SUPPORT", "HALAL_SPONSORSHIP"]
+        },
+        "amountTzs": { "type": "integer", "description": "Payment amount in Tanzanian Shillings (TZS)" },
+        "paymentChannel": {
+          "type": "string",
+          "enum": ["MPESA_TZ", "MIXX_YAS", "AIRTEL_MONEY", "BANK_NMB_CRDB", "GOOGLE_PLAY"]
+        },
+        "transactionRef": { "type": "string", "description": "Mobile money or payment reference ID" },
+        "payerPhone": { "type": "string", "description": "Optional payer phone number" },
+        "note": { "type": "string", "description": "Optional payer note" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewedBy": { "type": "string", "description": "Admin UID who verified the payment" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "userName",
+        "userEmail",
+        "planType",
+        "amountTzs",
+        "paymentChannel",
+        "transactionRef",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppMonetizationConfig": {
+      "title": "AppMonetizationConfig",
+      "description": "Global admin-managed announcements, Muumini Plus pricing, Tanzania mobile money channels, AdMob IDs, and sponsored halal banner config.",
+      "type": "object",
+      "properties": {
+        "announcementActive": { "type": "boolean" },
+        "announcementTitle": { "type": "string" },
+        "announcementBody": { "type": "string" },
+        "adsEnabled": { "type": "boolean" },
+        "sponsorTitle": { "type": "string" },
+        "sponsorSubtitle": { "type": "string" },
+        "sponsorCtaLabel": { "type": "string" },
+        "sponsorTargetUrl": { "type": "string" },
+        "sponsorClicks": { "type": "integer" },
+        "plusMonthlyTzs": { "type": "integer" },
+        "plusYearlyTzs": { "type": "integer" },
+        "mpesaNumber": { "type": "string" },
+        "mixxNumber": { "type": "string" },
+        "airtelNumber": { "type": "string" },
+        "paymentRecipientName": { "type": "string" },
+        "admobBannerUnitId": { "type": "string" },
+        "admobInterstitialUnitId": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "announcementActive",
+        "announcementTitle",
+        "announcementBody",
+        "adsEnabled",
+        "sponsorTitle",
+        "sponsorSubtitle",
+        "sponsorCtaLabel",
+        "sponsorTargetUrl",
+        "sponsorClicks",
+        "plusMonthlyTzs",
+        "plusYearlyTzs",
+        "mpesaNumber",
+        "mixxNumber",
+        "airtelNumber",
+        "paymentRecipientName",
+        "admobBannerUnitId",
+        "admobInterstitialUnitId",
+        "updatedBy",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Delegated admin access documents."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles containing real locations, supporter tier, and status."
+    },
+    "/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/UserActivity" },
+      "description": "Real user activities across the Muumini app."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/MonetizationPayment" },
+      "description": "Muumini Plus, Sadaqah, and sponsor payment confirmations."
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/AppMonetizationConfig" },
+      "description": "Global admin announcements, sponsor banners, and monetization settings (doc ID: settings)."
+    }
+  }
+}

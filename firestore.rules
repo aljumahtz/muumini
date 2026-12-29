@@ -1,0 +1,291 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Shared helpers
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(userId) { return isSignedIn() && request.auth.uid == userId; }
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function isBootstrappedAdmin() {
+      return isSignedIn() &&
+             request.auth.token.email_verified == true &&
+             (request.auth.token.email == 'aljumahbindaaud@gmail.com' ||
+              request.auth.token.email == 'aljumahtz@gmail.com');
+    }
+    function isAdmin() {
+      return isBootstrappedAdmin() ||
+             (isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    // 3. Entity validators
+    function isValidAdminRole(data) {
+      return data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+             data.email is string && data.email.size() >= 3 && data.email.size() <= 120 &&
+             data.grantedBy is string && data.grantedBy.size() >= 1 && data.grantedBy.size() <= 128 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             data.email is string && data.email.size() <= 120 &&
+             (!('photoUrl' in data) || data.photoUrl == null || (data.photoUrl is string && data.photoUrl.size() <= 500)) &&
+             data.locationId is string && data.locationId.size() >= 1 && data.locationId.size() <= 80 &&
+             data.locationName is string && data.locationName.size() >= 1 && data.locationName.size() <= 100 &&
+             data.country is string && data.country.size() >= 1 && data.country.size() <= 80 &&
+             data.latitude is number && data.latitude >= -90.0 && data.latitude <= 90.0 &&
+             data.longitude is number && data.longitude >= -180.0 && data.longitude <= 180.0 &&
+             data.locationSource in ['GPS', 'CITY_PRESET', 'ONLINE_SEARCH'] &&
+             data.gpsVerified is bool &&
+             data.accountStatus in ['active', 'suspended'] &&
+             data.supporterTier in ['free', 'plus'] &&
+             data.languageCode is string && data.languageCode.size() >= 2 && data.languageCode.size() <= 10 &&
+             (!('appVersion' in data) || data.appVersion == null || (data.appVersion is string && data.appVersion.size() <= 32)) &&
+             (!('lastActivityTitle' in data) || data.lastActivityTitle == null || (data.lastActivityTitle is string && data.lastActivityTitle.size() <= 160)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidActivity(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 80 &&
+             (!('userEmail' in data) || data.userEmail == null || (data.userEmail is string && data.userEmail.size() <= 120)) &&
+             data.activityType in [
+               'PRAYER_TIME', 'QURAN_READ', 'QURAN_TEACHER', 'PRAYER_GUIDE',
+               'TASBIH', 'GREETING_CARD', 'ADHAN_ALERT', 'LOCATION_UPDATE',
+               'SUPPORT_MONETIZATION', 'GENERAL'
+             ] &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+             data.details is string && data.details.size() <= 500 &&
+             data.locationName is string && data.locationName.size() >= 1 && data.locationName.size() <= 100 &&
+             data.latitude is number && data.latitude >= -90.0 && data.latitude <= 90.0 &&
+             data.longitude is number && data.longitude >= -180.0 && data.longitude <= 180.0 &&
+             data.status in ['logged', 'reviewed', 'flagged'] &&
+             (!('adminNote' in data) || data.adminNote == null || (data.adminNote is string && data.adminNote.size() <= 300)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidPayment(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 80 &&
+             data.userEmail is string && data.userEmail.size() <= 120 &&
+             data.planType in ['PLUS_MONTHLY', 'PLUS_YEARLY', 'SADAQAH_SUPPORT', 'HALAL_SPONSORSHIP'] &&
+             data.amountTzs is int && data.amountTzs >= 500 && data.amountTzs <= 100000000 &&
+             data.paymentChannel in ['MPESA_TZ', 'MIXX_YAS', 'AIRTEL_MONEY', 'BANK_NMB_CRDB', 'GOOGLE_PLAY'] &&
+             data.transactionRef is string && data.transactionRef.size() >= 3 && data.transactionRef.size() <= 64 &&
+             (!('payerPhone' in data) || data.payerPhone == null || (data.payerPhone is string && data.payerPhone.size() <= 30)) &&
+             (!('note' in data) || data.note == null || (data.note is string && data.note.size() <= 250)) &&
+             data.status in ['pending', 'approved', 'rejected'] &&
+             (!('reviewedBy' in data) || data.reviewedBy == null || (data.reviewedBy is string && data.reviewedBy.size() <= 128)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidAppConfig(data) {
+      return data.announcementActive is bool &&
+             data.announcementTitle is string && data.announcementTitle.size() <= 100 &&
+             data.announcementBody is string && data.announcementBody.size() <= 400 &&
+             data.adsEnabled is bool &&
+             data.sponsorTitle is string && data.sponsorTitle.size() <= 100 &&
+             data.sponsorSubtitle is string && data.sponsorSubtitle.size() <= 220 &&
+             data.sponsorCtaLabel is string && data.sponsorCtaLabel.size() <= 40 &&
+             data.sponsorTargetUrl is string && data.sponsorTargetUrl.size() <= 300 &&
+             data.sponsorClicks is int && data.sponsorClicks >= 0 &&
+             data.plusMonthlyTzs is int && data.plusMonthlyTzs >= 500 && data.plusMonthlyTzs <= 1000000 &&
+             data.plusYearlyTzs is int && data.plusYearlyTzs >= 1000 && data.plusYearlyTzs <= 10000000 &&
+             data.mpesaNumber is string && data.mpesaNumber.size() <= 40 &&
+             data.mixxNumber is string && data.mixxNumber.size() <= 40 &&
+             data.airtelNumber is string && data.airtelNumber.size() <= 40 &&
+             data.paymentRecipientName is string && data.paymentRecipientName.size() <= 80 &&
+             data.admobBannerUnitId is string && data.admobBannerUnitId.size() <= 120 &&
+             data.admobInterstitialUnitId is string && data.admobInterstitialUnitId.size() <= 120 &&
+             data.updatedBy is string && data.updatedBy.size() <= 128 &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // 4. Collection rules
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && isValidId(adminUid) && (request.auth.uid == adminUid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() &&
+                       isValidId(adminUid) &&
+                       incoming().uid == adminUid &&
+                       incoming().keys().hasAll(['uid', 'email', 'grantedBy', 'createdAt']) &&
+                       incoming().keys().hasOnly(['uid', 'email', 'grantedBy', 'createdAt']) &&
+                       isValidAdminRole(incoming());
+      allow update: if isAdmin() &&
+                       isValidId(adminUid) &&
+                       incoming().uid == existing().uid &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidAdminRole(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['email', 'grantedBy']);
+      allow delete: if isAdmin() && isValidId(adminUid);
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       isOwner(userId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().accountStatus == 'active' &&
+                       incoming().supporterTier == 'free' &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'email', 'locationId', 'locationName',
+                         'country', 'latitude', 'longitude', 'locationSource', 'gpsVerified',
+                         'accountStatus', 'supporterTier', 'languageCode', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'email', 'photoUrl', 'locationId',
+                         'locationName', 'country', 'latitude', 'longitude', 'locationSource',
+                         'gpsVerified', 'accountStatus', 'supporterTier', 'languageCode',
+                         'appVersion', 'lastActivityTitle', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt && (
+                         (isAdmin() &&
+                          incoming().diff(existing()).affectedKeys().hasOnly([
+                            'displayName', 'email', 'photoUrl', 'locationId', 'locationName',
+                            'country', 'latitude', 'longitude', 'locationSource', 'gpsVerified',
+                            'accountStatus', 'supporterTier', 'languageCode', 'appVersion',
+                            'lastActivityTitle', 'updatedAt'
+                          ])) ||
+                         (isOwner(userId) &&
+                          existing().accountStatus == 'active' &&
+                          incoming().accountStatus == existing().accountStatus &&
+                          incoming().supporterTier == existing().supporterTier &&
+                          incoming().diff(existing()).affectedKeys().hasOnly([
+                            'displayName', 'email', 'photoUrl', 'locationId', 'locationName',
+                            'country', 'latitude', 'longitude', 'locationSource', 'gpsVerified',
+                            'languageCode', 'appVersion', 'lastActivityTitle', 'updatedAt'
+                          ]))
+                       );
+
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    match /activities/{activityId} {
+      allow get: if isSignedIn() && isValidId(activityId) &&
+                    (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.userId == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                       isValidId(activityId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().status == 'logged' &&
+                       !('adminNote' in incoming()) &&
+                       incoming().keys().hasAll([
+                         'userId', 'userName', 'activityType', 'title', 'details',
+                         'locationName', 'latitude', 'longitude', 'status',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'userName', 'userEmail', 'activityType', 'title',
+                         'details', 'locationName', 'latitude', 'longitude', 'status',
+                         'adminNote', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidActivity(incoming());
+
+      allow update: if isAdmin() &&
+                       isValidId(activityId) &&
+                       isValidActivity(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'status', 'adminNote', 'updatedAt'
+                       ]);
+
+      allow delete: if isSignedIn() && isValidId(activityId) &&
+                       (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    match /payments/{paymentId} {
+      allow get: if isSignedIn() && isValidId(paymentId) &&
+                    (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.userId == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                       isValidId(paymentId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().status == 'pending' &&
+                       !('reviewedBy' in incoming()) &&
+                       incoming().keys().hasAll([
+                         'userId', 'userName', 'userEmail', 'planType', 'amountTzs',
+                         'paymentChannel', 'transactionRef', 'status', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'userName', 'userEmail', 'planType', 'amountTzs',
+                         'paymentChannel', 'transactionRef', 'payerPhone', 'note',
+                         'status', 'reviewedBy', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidPayment(incoming());
+
+      allow update: if isAdmin() &&
+                       isValidId(paymentId) &&
+                       isValidPayment(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'status', 'reviewedBy', 'updatedAt'
+                       ]);
+
+      allow delete: if isAdmin() && isValidId(paymentId);
+    }
+
+    match /app_config/{configId} {
+      allow get: if isSignedIn() && configId == 'settings';
+      allow list: if isAdmin();
+
+      allow create: if isAdmin() &&
+                       configId == 'settings' &&
+                       incoming().keys().hasAll([
+                         'announcementActive', 'announcementTitle', 'announcementBody',
+                         'adsEnabled', 'sponsorTitle', 'sponsorSubtitle', 'sponsorCtaLabel',
+                         'sponsorTargetUrl', 'sponsorClicks', 'plusMonthlyTzs', 'plusYearlyTzs',
+                         'mpesaNumber', 'mixxNumber', 'airtelNumber', 'paymentRecipientName',
+                         'admobBannerUnitId', 'admobInterstitialUnitId', 'updatedBy', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'announcementActive', 'announcementTitle', 'announcementBody',
+                         'adsEnabled', 'sponsorTitle', 'sponsorSubtitle', 'sponsorCtaLabel',
+                         'sponsorTargetUrl', 'sponsorClicks', 'plusMonthlyTzs', 'plusYearlyTzs',
+                         'mpesaNumber', 'mixxNumber', 'airtelNumber', 'paymentRecipientName',
+                         'admobBannerUnitId', 'admobInterstitialUnitId', 'updatedBy', 'updatedAt'
+                       ]) &&
+                       isValidAppConfig(incoming());
+
+      allow update: if isSignedIn() &&
+                       configId == 'settings' &&
+                       isValidAppConfig(incoming()) && (
+                         (isAdmin() &&
+                          incoming().diff(existing()).affectedKeys().hasOnly([
+                            'announcementActive', 'announcementTitle', 'announcementBody',
+                            'adsEnabled', 'sponsorTitle', 'sponsorSubtitle', 'sponsorCtaLabel',
+                            'sponsorTargetUrl', 'sponsorClicks', 'plusMonthlyTzs', 'plusYearlyTzs',
+                            'mpesaNumber', 'mixxNumber', 'airtelNumber', 'paymentRecipientName',
+                            'admobBannerUnitId', 'admobInterstitialUnitId', 'updatedBy', 'updatedAt'
+                          ])) ||
+                         (incoming().diff(existing()).affectedKeys().hasOnly(['sponsorClicks']) &&
+                          incoming().sponsorClicks == existing().sponsorClicks + 1)
+                       );
+
+      allow delete: if isAdmin() && configId == 'settings';
+    }
+  }
+}

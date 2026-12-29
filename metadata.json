@@ -1,0 +1,6 @@
+{
+  "name": "Muumini",
+  "description": "Your Islamic Moments. Beautifully Celebrated. Greetings, Holy Quran, Duas, Hadith, Prayer Times, Qibla, Tasbih, Calendar, Audio & AI Greeting Studio by aljumahtz.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
